@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://dsqnddgmh0p2q"]
+
+[ext_resource type="Script" uid="uid://pm5uat40o668" path="res://player.gd" id="1_18810"]
+[ext_resource type="Texture2D" uid="uid://kgnwq5u17ytn" path="res://icon.svg" id="1_fxhtp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_18810"]
+size = Vector2(131.5, 132)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fm7dc"]
+size = Vector2(886, 112.5)
+
+[node name="jogo_principal" type="Node2D"]
+
+[node name="Player" type="Node2D" parent="."]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="Player"]
+script = ExtResource("1_18810")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player/CharacterBody2D"]
+position = Vector2(506, 154)
+texture = ExtResource("1_fxhtp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/CharacterBody2D"]
+position = Vector2(506.25, 155)
+shape = SubResource("RectangleShape2D_18810")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Player"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/StaticBody2D"]
+position = Vector2(444, 589.25)
+shape = SubResource("RectangleShape2D_fm7dc")
